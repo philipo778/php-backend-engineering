@@ -4,10 +4,12 @@
 class Student {
     private $name;
     private $course;
+    private $marks;
 
-    public function __construct($name, $course) {
+    public function __construct($name, $course, $marks) {
         $this->name = $name;
         $this->course = $course;
+        $this->marks = $marks;
     }
 
     // Getters
@@ -17,6 +19,10 @@ class Student {
 
     public function getCourse() {
         return $this->course;
+    }
+
+    public function getMarks() {
+        return $this->marks;
     }
 
     // Setters
@@ -32,9 +38,32 @@ class Student {
         }
     }
 
+    public function setMarks($marks) {
+        if (is_numeric($marks) && $marks >= 0 && $marks <= 100) {
+            $this->marks = $marks;
+        }
+    }
+
+    // Calculate grade
+    public function calculateGrade() {
+        if ($this->marks >= 70) {
+            return "A";
+        } elseif ($this->marks >= 60) {
+            return "B";
+        } elseif ($this->marks >= 50) {
+            return "C";
+        } elseif ($this->marks >= 40) {
+            return "D";
+        } else {
+            return "F";
+        }
+    }
+
     // Display student details
     public function displayDetails() {
         echo "Student Name: " . $this->name . PHP_EOL;
         echo "Course: " . $this->course . PHP_EOL;
+        echo "Marks: " . $this->marks . PHP_EOL;
+        echo "Grade: " . $this->calculateGrade() . PHP_EOL;
     }
 }

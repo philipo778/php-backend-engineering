@@ -3,11 +3,15 @@
 
 require_once "Student.php";
 
-$student = new Student("Philipo", "Software Engineering");
+$student = new Student("Philipo", "Software Engineering", 85);
 
-// Update student information
-$student->setName("John");
-$student->setCourse("Computer Science");
+$student->displayDetails();
 
-// Display student details
+echo PHP_EOL;
+
+// Update student marks
+$student->setMarks(65);
+
+echo "After updating marks:" . PHP_EOL;
+
 $student->displayDetails();
